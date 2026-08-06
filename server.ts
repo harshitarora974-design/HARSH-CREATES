@@ -89,7 +89,7 @@ async function startServer() {
   // Auth Methods Endpoint
   app.get("/api/auth/methods", (_req, res) => {
     res.json({
-      supportedMethods: ["email_password", "google"],
+      supportedMethods: ["google"],
       status: "active"
     });
   });
