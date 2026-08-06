@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "users": {
+      "title": "Users",
+      "description": "Registered user accounts and roles",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "phoneNumber": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "inquiries": {
+      "title": "Website Inquiries",
+      "description": "Submitted website development request inquiries",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userPhone": { "type": "string" },
+        "businessName": { "type": "string" },
+        "websiteType": { "type": "string" },
+        "description": { "type": "string" },
+        "requiredFeatures": { "type": "array", "items": { "type": "string" } },
+        "budget": { "type": "string" },
+        "preferredContactMethod": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "In Discussion", "Accepted", "In Development", "Completed", "Rejected"]
+        },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "userName", "userEmail", "websiteType", "description", "status", "createdAt"]
+    },
+    "services": {
+      "title": "Services",
+      "description": "Website development services offered",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "startingPrice": { "type": "string" },
+        "iconName": { "type": "string" },
+        "popular": { "type": "boolean" }
+      },
+      "required": ["title", "description"]
+    }
+  }
+}
