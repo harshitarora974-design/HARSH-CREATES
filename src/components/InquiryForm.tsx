@@ -368,10 +368,8 @@ Preferred Contact: ${inquiryData.preferredContactMethod || preferredContact}`;
                     onChange={(e) => setBudget(e.target.value)}
                     className="w-full bg-[#0a0a0a] border border-white/20 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00f0ff] font-mono"
                   >
-                    <option value="Under ₹5,000" className="bg-[#0a0a0a]">Under ₹5,000 (Basic Single Page)</option>
                     <option value="₹5,000 - ₹15,000" className="bg-[#0a0a0a]">₹5,000 - ₹15,000 (Standard Business / Restaurant)</option>
                     <option value="₹15,000 - ₹30,000" className="bg-[#0a0a0a]">₹15,000 - ₹30,000 (Custom Web Application)</option>
-                    <option value="₹30,000+" className="bg-[#0a0a0a]">₹30,000+ (Full Scale / E-commerce)</option>
                     <option value="Flexible / Let's Discuss" className="bg-[#0a0a0a]">Flexible / Let's Discuss</option>
                   </select>
                 </div>
