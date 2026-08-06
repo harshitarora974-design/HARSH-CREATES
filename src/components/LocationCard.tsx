@@ -34,7 +34,7 @@ export const LocationCard: React.FC = () => {
                   <MapPin className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold tracking-tight text-white font-outfit">HarshCreates HQ</h3>
+                  <h3 className="text-lg font-bold tracking-tight text-white font-outfit">HarshCreates</h3>
                   <p className="text-xs font-mono text-cyan-400 uppercase mt-1">Sardulgarh, Mansa, Punjab, India</p>
                   <p className="text-[11px] font-mono text-slate-400 uppercase mt-0.5">Pincode: 151507 • Punjab</p>
                 </div>
@@ -80,7 +80,7 @@ export const LocationCard: React.FC = () => {
                   <Clock className="w-4 h-4 text-cyan-400 flex-shrink-0" />
                   <div>
                     <span className="text-slate-400 block text-[10px] font-mono uppercase">Working Hours</span>
-                    <span className="font-medium text-white">Mon – Sat: 9:00 AM – 8:00 PM IST</span>
+                    <span className="font-medium text-white">Mon – Fri: 9:00 AM – 4:00 PM IST</span>
                   </div>
                 </div>
               </div>
