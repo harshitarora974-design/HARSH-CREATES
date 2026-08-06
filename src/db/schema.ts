@@ -8,6 +8,7 @@ export const users = pgTable('users', {
   photoURL: text('photo_url'),
   phoneNumber: text('phone_number'),
   role: text('role').notNull().default('customer'),
+  authProvider: text('auth_provider').default('password'),
   createdAt: text('created_at').notNull(),
   updatedAt: text('updated_at'),
 });

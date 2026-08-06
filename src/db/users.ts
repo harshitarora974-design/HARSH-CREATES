@@ -8,12 +8,14 @@ export async function getOrCreateUser(
   email: string,
   displayName?: string,
   photoURL?: string,
-  phoneNumber?: string
+  phoneNumber?: string,
+  authProvider?: string
 ) {
   try {
     const isOwner = isAdminEmail(email);
     const role = isOwner ? 'admin' : 'customer';
     const now = new Date().toISOString();
+    const provider = authProvider || 'password';
 
     const result = await db.insert(users)
       .values({
@@ -23,6 +25,7 @@ export async function getOrCreateUser(
         photoURL: photoURL || null,
         phoneNumber: phoneNumber || null,
         role,
+        authProvider: provider,
         createdAt: now,
         updatedAt: now,
       })
@@ -34,6 +37,7 @@ export async function getOrCreateUser(
           photoURL: photoURL || users.photoURL,
           phoneNumber: phoneNumber || users.phoneNumber,
           role: isOwner ? 'admin' : users.role,
+          authProvider: provider,
           updatedAt: now,
         },
       })

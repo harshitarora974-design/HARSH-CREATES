@@ -42,9 +42,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   // Sync user profile with PostgreSQL backend
-  const syncUserProfile = async (user: User, phoneOverride?: string) => {
+  const syncUserProfile = async (user: User, phoneOverride?: string, nameOverride?: string) => {
     try {
       const token = await user.getIdToken();
+      const displayName = nameOverride || user.displayName || 'Customer';
+      const providerId = user.providerData?.[0]?.providerId || 'password';
       const res = await fetch('/api/users/sync', {
         method: 'POST',
         headers: {
@@ -54,9 +56,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         body: JSON.stringify({
           uid: user.uid,
           email: user.email,
-          name: user.displayName || 'Customer',
+          name: displayName,
           photoURL: user.photoURL || '',
-          phoneNumber: phoneOverride || user.phoneNumber || ''
+          phoneNumber: phoneOverride || user.phoneNumber || '',
+          authProvider: providerId
         })
       });
 
@@ -64,15 +67,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const data = await res.json();
         setUserProfile(data);
       } else {
+        const errText = await res.text();
+        console.warn('Sync API warning response:', errText);
         throw new Error('Failed to sync user with server');
       }
     } catch (err) {
-      console.error('Error syncing user profile with PostgreSQL:', err);
+      console.error('Error syncing user profile with backend:', err);
       // Fallback local profile if API fails
       setUserProfile({
         uid: user.uid,
         email: user.email || '',
-        displayName: user.displayName || 'Customer',
+        displayName: nameOverride || user.displayName || 'Customer',
         role: isAdminEmail(user.email) ? 'admin' : 'customer',
         createdAt: new Date().toISOString()
       });
@@ -94,14 +99,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const loginWithEmail = async (email: string, pass: string) => {
-    await signInWithEmailAndPassword(auth, email, pass);
+    const res = await signInWithEmailAndPassword(auth, email, pass);
+    if (res.user) {
+      await syncUserProfile(res.user);
+    }
   };
 
   const signupWithEmail = async (email: string, pass: string, name: string, phone?: string) => {
     const res = await createUserWithEmailAndPassword(auth, email, pass);
     if (res.user) {
       await updateProfile(res.user, { displayName: name });
-      await syncUserProfile(res.user, phone);
+      await syncUserProfile(res.user, phone, name);
     }
   };
 

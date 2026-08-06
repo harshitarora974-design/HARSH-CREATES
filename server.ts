@@ -22,9 +22,10 @@ import {
 
 // Validation Schemas
 const syncUserSchema = z.object({
-  name: z.string().max(100).optional(),
-  photoURL: z.string().url().max(500).optional().or(z.literal('')),
-  phoneNumber: z.string().max(30).optional().or(z.literal(''))
+  name: z.string().max(200).optional().nullable(),
+  photoURL: z.string().max(2000).optional().nullable(),
+  phoneNumber: z.string().max(50).optional().nullable(),
+  authProvider: z.string().max(50).optional().nullable()
 });
 
 const updatePhoneSchema = z.object({
@@ -85,6 +86,14 @@ async function startServer() {
     res.json({ status: "ok" });
   });
 
+  // Auth Methods Endpoint
+  app.get("/api/auth/methods", (_req, res) => {
+    res.json({
+      supportedMethods: ["email_password", "google"],
+      status: "active"
+    });
+  });
+
   // User Endpoints
   app.post("/api/users/sync", requireAuth, async (req: AuthRequest, res) => {
     try {
@@ -101,14 +110,17 @@ async function startServer() {
       const authenticatedUid = req.user.uid;
       const authenticatedEmail = req.user.email || "";
 
-      const { name, photoURL, phoneNumber } = parseResult.data;
+      const tokenProvider = req.user.firebase?.sign_in_provider;
+      const { name, photoURL, phoneNumber, authProvider } = parseResult.data;
+      const effectiveProvider = tokenProvider || authProvider || 'password';
 
       const user = await getOrCreateUser(
         authenticatedUid, 
         authenticatedEmail, 
-        name, 
-        photoURL, 
-        phoneNumber
+        name || undefined, 
+        photoURL || undefined, 
+        phoneNumber || undefined,
+        effectiveProvider
       );
 
       res.json(user);

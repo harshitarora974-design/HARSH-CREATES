@@ -24,6 +24,38 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
+  const handleSwitchMode = (newMode: 'login' | 'signup' | 'reset') => {
+    setMode(newMode);
+    setErrorMsg('');
+    setSuccessMsg('');
+  };
+
+  const parseAuthError = (err: any) => {
+    const raw = String(err?.code || err?.message || err);
+    if (raw.includes('auth/user-not-found') || raw.includes('auth/wrong-password') || raw.includes('auth/invalid-credential')) {
+      return 'Invalid email or password. Please check your credentials and try again.';
+    }
+    if (raw.includes('auth/email-already-in-use')) {
+      return 'An account with this email address already exists. Please sign in instead.';
+    }
+    if (raw.includes('auth/weak-password')) {
+      return 'Password should be at least 6 characters long.';
+    }
+    if (raw.includes('auth/invalid-email')) {
+      return 'Please enter a valid email address.';
+    }
+    if (raw.includes('auth/too-many-requests')) {
+      return 'Too many failed attempts. Please try again in a few minutes.';
+    }
+    if (raw.includes('auth/popup-closed-by-user')) {
+      return 'Google sign-in popup was closed before completing.';
+    }
+    if (raw.includes('auth/operation-not-allowed')) {
+      return 'Email/password authentication is not enabled in Firebase project settings.';
+    }
+    return err?.message || 'Authentication failed. Please try again.';
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
@@ -48,15 +80,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
       }
     } catch (err: any) {
       console.error('Auth error:', err);
-      let msg = err.message || 'Authentication failed.';
-      if (msg.includes('auth/invalid-credential') || msg.includes('auth/wrong-password')) {
-        msg = 'Invalid email or password.';
-      } else if (msg.includes('auth/email-already-in-use')) {
-        msg = 'An account with this email already exists.';
-      } else if (msg.includes('auth/weak-password')) {
-        msg = 'Password should be at least 6 characters.';
-      }
-      setErrorMsg(msg);
+      setErrorMsg(parseAuthError(err));
     } finally {
       setLoading(false);
     }
@@ -64,13 +88,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
   const handleGoogleLogin = async () => {
     setErrorMsg('');
+    setSuccessMsg('');
     setLoading(true);
     try {
       await loginWithGoogle();
       onClose();
     } catch (err: any) {
       console.error('Google Auth error:', err);
-      setErrorMsg(err.message || 'Google sign-in failed.');
+      setErrorMsg(parseAuthError(err));
     } finally {
       setLoading(false);
     }
@@ -212,7 +237,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 {mode === 'login' && (
                   <button
                     type="button"
-                    onClick={() => setMode('reset')}
+                    onClick={() => handleSwitchMode('reset')}
                     className="text-[11px] font-mono text-[#00f0ff] hover:underline uppercase"
                   >
                     Forgot?
@@ -252,7 +277,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           {mode === 'login' && (
             <p>
               DON'T HAVE AN ACCOUNT?{' '}
-              <button onClick={() => setMode('signup')} className="text-[#00f0ff] font-bold underline uppercase">
+              <button onClick={() => handleSwitchMode('signup')} className="text-[#00f0ff] font-bold underline uppercase">
                 CREATE ONE NOW
               </button>
             </p>
@@ -261,14 +286,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           {mode === 'signup' && (
             <p>
               ALREADY HAVE AN ACCOUNT?{' '}
-              <button onClick={() => setMode('login')} className="text-[#00f0ff] font-bold underline uppercase">
+              <button onClick={() => handleSwitchMode('login')} className="text-[#00f0ff] font-bold underline uppercase">
                 SIGN IN
               </button>
             </p>
           )}
 
           {mode === 'reset' && (
-            <button onClick={() => setMode('login')} className="text-[#00f0ff] font-bold underline uppercase">
+            <button onClick={() => handleSwitchMode('login')} className="text-[#00f0ff] font-bold underline uppercase">
               ← BACK TO SIGN IN
             </button>
           )}
