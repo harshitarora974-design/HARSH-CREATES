@@ -3,12 +3,12 @@ import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import configJson from '../firebase-applet-config.json';
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || configJson?.apiKey || 'AIzaSyDt1We4zjXVxDxZCPlGO-hGPSgJaVG5ZUY',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || configJson?.authDomain || 'tribal-timer-p1ttq.firebaseapp.com',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || configJson?.projectId || 'tribal-timer-p1ttq',
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || configJson?.appId || '1:674043334842:web:bc0bb12a4f8efe95757283',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || configJson?.storageBucket || 'tribal-timer-p1ttq.firebasestorage.app',
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || configJson?.messagingSenderId || '674043334842',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || configJson?.apiKey || 'AIzaSyDTSNO57pjeKfZJU_ajsCvPYMNw6_4IuvM',
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || configJson?.authDomain || 'harshcreates-a372d.firebaseapp.com',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || configJson?.projectId || 'harshcreates-a372d',
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || configJson?.appId || '1:965362312416:web:3dbbee4022db310a8a9c85',
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || configJson?.storageBucket || 'harshcreates-a372d.firebasestorage.app',
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || configJson?.messagingSenderId || '965362312416',
 };
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();

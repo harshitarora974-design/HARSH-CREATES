@@ -3,7 +3,7 @@ import { getAuth } from 'firebase-admin/auth';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 if (!getApps().length) {
-  const projectId = process.env.FIREBASE_PROJECT_ID || firebaseConfig.projectId || 'tribal-timer-p1ttq';
+  const projectId = process.env.FIREBASE_PROJECT_ID || firebaseConfig.projectId || 'harshcreates-a372d';
   const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
   const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n');
 
