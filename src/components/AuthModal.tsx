@@ -51,7 +51,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
       return 'Google sign-in popup was closed before completing.';
     }
     if (raw.includes('auth/operation-not-allowed')) {
-      return 'Email/Password sign-in is not enabled in your Firebase Console under Authentication > Sign-in method.';
+      return 'Email/Password authentication is disabled in your Firebase console. Go to console.firebase.google.com > select harshcreates-a372d > Authentication > Sign-in method > Enable Email/Password.';
     }
     if (raw.includes('auth/network-request-failed')) {
       return 'Network error occurred. Please check your internet connection.';
@@ -65,9 +65,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
     setSuccessMsg('');
     setLoading(true);
 
+    const cleanEmail = email.trim();
+
     try {
       if (mode === 'login') {
-        await loginWithEmail(email, password);
+        await loginWithEmail(cleanEmail, password);
         onClose();
       } else if (mode === 'signup') {
         if (!name.trim()) {
@@ -75,10 +77,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           setLoading(false);
           return;
         }
-        await signupWithEmail(email, password, name.trim(), phone.trim());
+        await signupWithEmail(cleanEmail, password, name.trim(), phone.trim());
         onClose();
       } else if (mode === 'reset') {
-        await resetPassword(email);
+        await resetPassword(cleanEmail);
         setSuccessMsg('Password reset email sent! Please check your inbox.');
       }
     } catch (err: any) {

@@ -99,17 +99,27 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const loginWithEmail = async (email: string, pass: string) => {
-    const res = await signInWithEmailAndPassword(auth, email, pass);
+    const cleanEmail = email.trim();
+    const res = await signInWithEmailAndPassword(auth, cleanEmail, pass);
     if (res.user) {
-      await syncUserProfile(res.user);
+      try {
+        await syncUserProfile(res.user);
+      } catch (e) {
+        console.warn('Backend user profile sync warning:', e);
+      }
     }
   };
 
   const signupWithEmail = async (email: string, pass: string, name: string, phone?: string) => {
-    const res = await createUserWithEmailAndPassword(auth, email, pass);
+    const cleanEmail = email.trim();
+    const res = await createUserWithEmailAndPassword(auth, cleanEmail, pass);
     if (res.user) {
-      await updateProfile(res.user, { displayName: name });
-      await syncUserProfile(res.user, phone, name);
+      try {
+        await updateProfile(res.user, { displayName: name });
+        await syncUserProfile(res.user, phone, name);
+      } catch (e) {
+        console.warn('Backend user profile sync warning:', e);
+      }
     }
   };
 
